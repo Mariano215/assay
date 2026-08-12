@@ -244,14 +244,21 @@ echo "== the deliverable =="
 # Every bundle checks against the key beside it, from a directory holding
 # nothing else. That is the whole claim: the recipient needs the report, the
 # key and the binary, and not this machine.
-BUNDLES=$(ls "$OUT/proofs" 2>/dev/null | wc -l | tr -d ' ')
+# Each bundle is checked with its subject, because a bundle alone proves an
+# entry was in the log and says nothing about whether the content beside it is
+# that entry. The subject files are excluded from the loop, being the second
+# argument to the check rather than a thing to check.
+BUNDLES=$(ls "$OUT"/proofs/*.json 2>/dev/null | grep -vc '\.subject\.json$' || true)
 if [ "$BUNDLES" != "0" ]; then
   for b in "$OUT"/proofs/*.json; do
-    ( cd "$OUT" && "$TRUNNION" ledger verify-inclusion "proofs/$(basename "$b")" ledger.pub ) >/dev/null \
-      || fail "an inclusion bundle in the report does not verify: $(basename "$b")" \
+    case "$b" in *.subject.json) continue ;; esac
+    stem=$(basename "$b" .json)
+    ( cd "$OUT" && "$TRUNNION" ledger verify-inclusion \
+        "proofs/$stem.json" ledger.pub "proofs/$stem.subject.json" ) >/dev/null \
+      || fail "an inclusion bundle in the report does not verify: $stem" \
               "the report is worth what its proofs are worth; regenerate it with trunnion report $S5 $OUT"
   done
-  echo "  all $BUNDLES bundle(s) verify against ledger.pub alone"
+  echo "  all $BUNDLES bundle(s) verify against ledger.pub, each against the subject beside it"
 else
   echo "  no findings were asserted, so there is nothing to prove. The audit ran:"
   echo "  its calls, decisions and refusals are on the log this report was built from."

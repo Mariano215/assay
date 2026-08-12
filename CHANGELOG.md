@@ -10,6 +10,15 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **The README is a walkthrough, not a reference.** Twelve numbered steps in
+  plain English, every quoted block captured from a real run rather than
+  written from memory, and every term defined where it first appears. It
+  explains what a primitive, a ledger, a rung and an inclusion proof are, walks
+  the refusal and the human gate one line at a time, and tells the reader to
+  edit a proof bundle and watch verification fail. The two stages that add real
+  controls and move no number are explained rather than skipped, because that
+  is the arithmetic a reader most needs and is the part a demo is tempted to
+  cut.
 - **The ladder, six stages, every assertion live.** `run.sh` builds a harness
   from trunnion's template, audits a planted fixture, and adds one control per
   stage: the run recorded, authority as code, verification, delegation and
