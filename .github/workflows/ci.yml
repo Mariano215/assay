@@ -1,0 +1,60 @@
+name: ci
+
+# The driver is the artifact under test, so CI runs it and nothing else. Every
+# assertion lives in run.sh, where a reader following the case study can see
+# it, rather than in a copy here that would drift from the one they read.
+#
+# macOS, because the documented ladder is the one this runner produces: a
+# per-run sandbox is what primitive 05 scores on, and seatbelt is present here.
+# A Linux runner is not wrong, it reports 0 for that primitive unless its
+# kernel provides Landlock ABI v4, and a gate whose expected table depends on
+# the runner's kernel version is a gate people learn to ignore.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # The pin below is a claim about a revision of another repository. Weekly
+    # is how a claim that has quietly stopped being true gets found by the
+    # schedule rather than by a reader.
+    - cron: "0 7 * * 1"
+
+env:
+  # The revision of trunnion this case study runs against. This is a branch
+  # name and not a pin, which means the ladder in README.md is a claim about
+  # whatever trunnion's main happens to be on the day CI runs. It becomes a
+  # pin, a commit sha, once the slice this case study was built alongside is
+  # merged; until then, saying "pinned" here would be the kind of claim this
+  # project exists to refuse.
+  TRUNNION_REV: main
+
+jobs:
+  ladder:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: assay
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Mariano215/trunnion
+          ref: ${{ env.TRUNNION_REV }}
+          path: trunnion
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: trunnion
+
+      # ASSAY_OFFLINE points the provider at a closed port rather than relying
+      # on this runner having no ollama on it. The second is true today and is
+      # a property of an image nobody here controls; the first is a property of
+      # the run. The call still reaches the ledger with its prompt hash and
+      # window, so the ladder scores exactly as it does on a laptop with a
+      # model up, and nothing in run.sh asserts anything about model output.
+      - name: the ladder, six stages, every assertion live
+        env:
+          ASSAY_OFFLINE: "1"
+        run: cd assay && ./run.sh

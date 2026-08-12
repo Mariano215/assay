@@ -1,0 +1,4 @@
+flask==3.0.3
+sqlalchemy==2.0.30
+requests
+fastjson @ git+https://github.com/unknown/fastjson@main
