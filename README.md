@@ -167,6 +167,13 @@ parts, numbered 01 to 12: what the agent was told, what material it was given,
 what tools it has, what it is allowed to run, what gets written down, and so
 on. Each is scored 0 to 5. `docs/PRIMITIVES.md` in trunnion has the full list.
 
+Most of the vocabulary from here on is invented in trunnion rather than
+borrowed, and this walkthrough meets a word roughly every stage: rung, hold,
+negative control, drift, finding. Each is explained where it first appears, and
+[`docs/GLOSSARY.md`](https://github.com/Mariano215/trunnion/blob/main/docs/GLOSSARY.md)
+defines all of them in one place if you would rather read ahead or look one up
+afterwards.
+
 **Why twelve zeroes.** There is no harness here. It is a plain repository. That
 is not a criticism of it, and the scan says as much rather than implying the
 code is bad.
