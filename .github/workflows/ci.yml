@@ -21,13 +21,15 @@ on:
     - cron: "0 7 * * 1"
 
 env:
-  # The revision of trunnion this case study runs against. This is a branch
-  # name and not a pin, which means the ladder in README.md is a claim about
-  # whatever trunnion's main happens to be on the day CI runs. It becomes a
-  # pin, a commit sha, once the slice this case study was built alongside is
-  # merged; until then, saying "pinned" here would be the kind of claim this
-  # project exists to refuse.
-  TRUNNION_REV: main
+  # The revision of trunnion this case study runs against, as a commit sha and
+  # not a branch name. A branch name would make the ladder in README.md a claim
+  # about whatever trunnion's main happens to be on the day CI runs, which is a
+  # table that stops being true without anybody editing it. This is the merge
+  # of the slice this case study was built alongside, the first revision whose
+  # laptop template carries instructions/audit-pack.md; against anything
+  # earlier the ladder stops at stage 1. Moving the pin is an edit somebody
+  # makes on purpose, and the weekly cron is what finds a pin that has rotted.
+  TRUNNION_REV: 1430a7ae2d52015e259b0eec361e70d0572cd53e
 
 jobs:
   ladder:
