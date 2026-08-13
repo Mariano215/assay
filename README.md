@@ -6,6 +6,8 @@ end up with a report a stranger can check without trusting you.**
 
 It takes about two minutes and installs nothing.
 
+Prefer to read before you run? There is an [illustrated walkthrough](https://claude.ai/code/artifact/cb23be13-6c94-443a-bca2-1bd3a1f7f94d) of the whole thing.
+
 ---
 
 ## What this is, in plain English
